@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Publish a Web Page Your Team Can Open — How-To</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161c24; --panel-2:#1c242e; --ink:#e8edf2; --muted:#9aa7b4;
+    --line:#2a333f; --accent:#7c5cff; --accent-2:#4dd0a7; --warn:#f0a93b; --danger:#f06b6b; --code-bg:#0b0f14;
+    --max:880px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+  header.hero{
+    background:
+      radial-gradient(1200px 400px at 80% -10%, rgba(124,92,255,.22), transparent 60%),
+      radial-gradient(900px 360px at 0% 0%, rgba(77,208,167,.14), transparent 55%),
+      var(--panel);
+    border-bottom:1px solid var(--line); padding:54px 0 40px;}
+  .eyebrow{color:var(--accent-2); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:12.5px; margin:0 0 12px}
+  h1{font-size:34px; line-height:1.18; margin:0 0 14px; letter-spacing:-.02em}
+  .lede{color:var(--muted); font-size:18px; max-width:660px; margin:0}
+  .byline{margin-top:22px; color:var(--muted); font-size:13.5px}
+
+  main{padding:34px 0 80px}
+  section{padding:30px 0; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{font-size:23px; letter-spacing:-.01em; margin:0 0 6px; scroll-margin-top:16px}
+  h2 .num{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:10px}
+  h3{font-size:16.5px; margin:22px 0 8px; color:var(--ink)}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0; padding-left:22px}
+  li{margin:7px 0}
+  strong{color:#fff}
+
+  nav.toc{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:26px 0 4px;}
+  nav.toc p{margin:0 0 10px; font-weight:600; color:var(--muted); font-size:12.5px; text-transform:uppercase; letter-spacing:.07em}
+  nav.toc ol{margin:0; padding-left:20px; columns:2; column-gap:28px}
+  nav.toc li{margin:5px 0; break-inside:avoid}
+  @media(max-width:560px){ nav.toc ol{columns:1} }
+
+  .callout{border-radius:12px; padding:14px 16px; margin:18px 0; border:1px solid var(--line); background:var(--panel-2)}
+  .callout .tag{font-weight:700; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; display:block; margin-bottom:4px}
+  .callout.goal{border-color:rgba(77,208,167,.4)} .callout.goal .tag{color:var(--accent-2)}
+  .callout.note{border-color:rgba(124,92,255,.4)} .callout.note .tag{color:#b6a6ff}
+  .callout.warn{border-color:rgba(240,169,59,.45)} .callout.warn .tag{color:var(--warn)}
+  .callout.danger{border-color:rgba(240,107,107,.55); background:rgba(240,107,107,.07)} .callout.danger .tag{color:var(--danger)}
+
+  pre{background:var(--code-bg); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:14px 0;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px}
+  pre code{color:#cfe3ff}
+  p code,li code,td code{background:#0b0f14; border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:13px; color:#d7c7ff}
+
+  .tablewrap{overflow-x:auto; margin:16px 0}
+  table{border-collapse:collapse; width:100%; min-width:520px}
+  th,td{border:1px solid var(--line); padding:11px 13px; text-align:left; vertical-align:top; font-size:14.5px}
+  th{background:var(--panel-2); color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:.04em}
+  td .pill{display:inline-block; font-size:11.5px; font-weight:700; border-radius:20px; padding:2px 9px}
+  .pill.free{background:rgba(77,208,167,.15); color:var(--accent-2)}
+  .pill.paid{background:rgba(124,92,255,.16); color:#b6a6ff}
+
+  .chip{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:6px; margin-left:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--muted)}
+  footer{color:var(--muted); font-size:13px; padding:26px 0 50px; text-align:center}
+  .kquick{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 22px 14px}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Cirrius · Internal How-To</p>
+    <h1>Publish a web page your team can open</h1>
+    <p class="lede">Take any HTML file and turn it into a link teammates open in a browser — free, no server to run, about five minutes. This is the same workflow behind the share pages you've been getting.</p>
+    <p class="byline">For the Cirrius team · Works for briefs, dashboards, one-pagers, demos — anything that's an HTML file</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="Table of contents">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#what">What you'll be able to do</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#access">Pick your access level</a></li>
+      <li><a href="#draft">Step 1 — Draft the HTML</a></li>
+      <li><a href="#setup">Step 2 — One-time setup</a></li>
+      <li><a href="#publish">Step 3 — Publish</a></li>
+      <li><a href="#share">Step 4 — Share &amp; update</a></li>
+      <li><a href="#private">Going truly private</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+      <li><a href="#agent">Let your agent do it</a></li>
+    </ol>
+  </nav>
+
+  <div class="callout note" style="margin-top:18px">
+    <span class="tag">Using a RAISE / Claude Code agent?</span>
+    Skip the manual steps — hand your agent the companion runbook and it'll publish the page and hand you back the URL:
+    <a href="https://github.com/joncooper-cirrius/publish-html-guide/blob/main/AGENT-PUBLISH.md" target="_blank" rel="noopener">AGENT-PUBLISH.md</a>
+    <span class="muted">(raw: <code>raw.githubusercontent.com/joncooper-cirrius/publish-html-guide/main/AGENT-PUBLISH.md</code>)</span>
+  </div>
+
+  <section id="what">
+    <h2><span class="num">①</span>What you'll be able to do</h2>
+    <p>Hand someone a clean URL like <code>https://your-name.github.io/q3-brief/</code> that opens your page in any browser, on any device — no login, no attachment, no "can you re-export that as a PDF." Update it and the link stays the same.</p>
+    <ul>
+      <li><strong>Free</strong> — hosted on GitHub Pages.</li>
+      <li><strong>No server</strong> — nothing to keep running or maintain.</li>
+      <li><strong>Instant updates</strong> — edit, push, and the same link refreshes in ~1 minute.</li>
+      <li><strong>Works for any HTML</strong> — reports, dashboards, demos, one-pagers, interactive pages.</li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <h2><span class="num">②</span>How it works</h2>
+    <p>Two pieces:</p>
+    <ul>
+      <li><strong>A GitHub repository</strong> — a folder in the cloud that holds your <code>index.html</code> (and any other files).</li>
+      <li><strong>GitHub Pages</strong> — a free feature that serves the files in that repo as a live website at <code>https://&lt;your-username&gt;.github.io/&lt;repo-name&gt;/</code>.</li>
+    </ul>
+    <p>You put an HTML file in a repo, flip on Pages, and GitHub hands you a public web address. That's the whole trick. <code>index.html</code> is always the homepage; any other <code>.html</code> files become sub-pages at <code>/their-name.html</code>.</p>
+  </section>
+
+  <section id="access">
+    <h2><span class="num">③</span>Pick your access level <span class="chip">decide before you publish</span></h2>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>&nbsp;</th><th>Anyone-with-the-link</th><th>Truly private</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Effort</strong></td><td><span class="pill free">5 min, free</span></td><td><span class="pill paid">more setup</span></td></tr>
+        <tr><td><strong>How</strong></td><td>Public repo + a <code>robots.txt</code> and a <code>noindex</code> tag so it won't show up in search.</td><td>Private repo + an authenticated host (see §8).</td></tr>
+        <tr><td><strong>Who can see it</strong></td><td>Anyone you send the link to. Not searchable or listed — but the page itself is technically world-readable if someone has the URL.</td><td>Only people you've explicitly granted access.</td></tr>
+        <tr><td><strong>Use it for</strong></td><td>Internal briefs, drafts, demos, share pages — non-sensitive content.</td><td>Anything sensitive, client-confidential, or under NDA.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout danger">
+      <span class="tag">⚠ Before you publish publicly</span>
+      "Anyone-with-the-link" means exactly that — treat a public page as world-readable. <strong>Never publish client data, PII, credentials/tokens, financials, or anything under NDA</strong> to a public repo or Pages site. Removing it later doesn't undo exposure (it stays in the repo's history). When in doubt, use the private path in §8 — or ask.
+    </div>
+    <p>The rest of this guide leads with the fast <strong>anyone-with-the-link</strong> method. For sensitive content, jump to <a href="#private">§8</a>.</p>
+  </section>
+
+  <section id="draft">
+    <h2><span class="num">④</span>Step 1 — Draft the HTML</h2>
+    <p>The easiest thing to host is a <strong>single, self-contained <code>index.html</code></strong> — all the styling (CSS) inline in the file, no external dependencies. It renders the same everywhere and there's nothing else to upload.</p>
+    <p>You don't have to hand-write it. Ask your RAISE agent: <em>"Draft a single self-contained index.html for [a Q3 status brief / this content], inline CSS, clean and responsive, with a <code>noindex</code> meta tag."</em> Paste in your content and you'll get a finished file.</p>
+    <p>A minimal starting point:</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;meta name="robots" content="noindex, nofollow"&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, team&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p class="muted">The <code>noindex</code> tag keeps the page out of Google. Keep it on for internal share pages.</p>
+  </section>
+
+  <section id="setup">
+    <h2><span class="num">⑤</span>Step 2 — One-time setup</h2>
+    <p>You only do this once per computer:</p>
+    <ol>
+      <li>Have a <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> account.</li>
+      <li>Install the <strong>GitHub CLI</strong>: <a href="https://cli.github.com" target="_blank" rel="noopener">cli.github.com</a> (Mac: <code>brew install gh</code> · Windows: <code>winget install GitHub.cli</code>).</li>
+      <li>Log in once: <code>gh auth login</code> &nbsp;then&nbsp; <code>gh auth setup-git</code></li>
+    </ol>
+  </section>
+
+  <section id="publish">
+    <h2><span class="num">⑥</span>Step 3 — Publish (anyone-with-the-link)</h2>
+    <p>Put your <code>index.html</code> in a folder, add a <code>robots.txt</code>, then run these. Replace <code>my-page</code> with your repo name.</p>
+
+    <h3>a. Add a <code>robots.txt</code> next to your HTML</h3>
+    <pre><code>User-agent: *
+Disallow: /</code></pre>
+
+    <h3>b. Create the repo and turn on Pages</h3>
+    <pre><code># from inside your folder (with index.html + robots.txt)
+git init
+git add .
+git commit -m "publish"
+git branch -M main
+
+# create a PUBLIC repo and push your files up
+gh repo create my-page --public --source=. --remote=origin --push
+
+# turn on GitHub Pages (serve from main branch, root)
+gh api -X POST repos/{owner}/my-page/pages \
+  -f 'source[branch]=main' -f 'source[path]=/'</code></pre>
+    <p>Replace <code>{owner}</code> with your GitHub username. Your page will be live at:</p>
+    <pre><code>https://&lt;your-username&gt;.github.io/my-page/</code></pre>
+    <p class="muted">The first build takes ~1 minute. A 404 right after enabling is normal — wait a moment and refresh.</p>
+  </section>
+
+  <section id="share">
+    <h2><span class="num">⑦</span>Step 4 — Share &amp; update</h2>
+    <ul>
+      <li><strong>Share:</strong> drop the <code>github.io</code> URL into Slack or email. Anyone on the team can open it — no GitHub account needed.</li>
+      <li><strong>Update it:</strong> edit your file, then:
+        <pre><code>git add .
+git commit -m "update"
+git push</code></pre>
+        The same link refreshes in ~1 minute. No need to re-send anything.</li>
+      <li><strong>Add more pages:</strong> drop extra <code>.html</code> files in the folder — they're reachable at <code>/filename.html</code>. <code>index.html</code> stays the homepage.</li>
+      <li><strong>Take it down:</strong> delete the repo (<code>gh repo delete owner/my-page</code>) or disable Pages in repo settings.</li>
+    </ul>
+  </section>
+
+  <section id="private">
+    <h2><span class="num">⑧</span>Going truly private (sensitive content)</h2>
+    <p>If the content should <em>not</em> be world-readable-by-URL, don't use the public method. Options, simplest first:</p>
+    <ul>
+      <li><strong>Keep it private + share a different way.</strong> Put the file in a <strong>private</strong> repo (<code>gh repo create my-page --private</code>) and share it as a file, or export to PDF and post it where access is already controlled (Google Drive / SharePoint with the right sharing).</li>
+      <li><strong>Authenticated host.</strong> Host on a platform that requires login — e.g., a Google Site, SharePoint page, or an internal tool — so only signed-in teammates can view.</li>
+      <li><strong>Private GitHub Pages.</strong> GitHub can serve Pages from a private repo with access control, but it requires a <strong>GitHub Team/Enterprise</strong> plan. Check with whoever manages the org before relying on it.</li>
+    </ul>
+    <div class="callout warn">
+      <span class="tag">Rule of thumb</span>
+      If you'd hesitate to email it to the wrong person, don't put it on a public page. Public Pages = convenience for non-sensitive content only.
+    </div>
+  </section>
+
+  <section id="trouble">
+    <h2><span class="num">⑨</span>Troubleshooting</h2>
+    <ul>
+      <li><strong>404 right after enabling Pages</strong> — the site is still building. Wait ~1 minute and refresh.</li>
+      <li><strong>Push fails with "authentication failed"</strong> — run <code>gh auth login</code> then <code>gh auth setup-git</code>; or push once with <code>git -c credential.helper='!gh auth git-credential' push -u origin main</code>.</li>
+      <li><strong>Page is blank or unstyled</strong> — make sure your CSS is <em>inline</em> in the HTML (or that any linked files were committed). Self-contained files avoid this entirely.</li>
+      <li><strong>Pages URL never goes live</strong> — confirm the homepage file is named exactly <code>index.html</code> and is at the repo root, and that Pages source is <em>main / root</em>.</li>
+      <li><strong>Need to change the link</strong> — the URL is <code>username.github.io/&lt;repo-name&gt;/</code>; rename the repo to change it.</li>
+    </ul>
+  </section>
+
+  <section id="agent" class="kquick">
+    <h2><span class="num">⑩</span>Let your agent do it</h2>
+    <p>Your Claude Code / RAISE agent can run this whole flow. Hand it the runbook and a finished HTML file (or ask it to draft one):</p>
+    <ul>
+      <li><strong>Runbook:</strong> <a href="https://github.com/joncooper-cirrius/publish-html-guide/blob/main/AGENT-PUBLISH.md" target="_blank" rel="noopener">AGENT-PUBLISH.md</a></li>
+      <li><strong>Raw URL for the agent:</strong> <code>raw.githubusercontent.com/joncooper-cirrius/publish-html-guide/main/AGENT-PUBLISH.md</code></li>
+    </ul>
+    <p>It creates the repo, adds the <code>robots.txt</code> + <code>noindex</code>, scans for anything sensitive before publishing, enables Pages, and hands you back the live URL.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/joncooper-cirrius/publish-html-guide/blob/main/AGENT-PUBLISH.md" target="_blank" rel="noopener">Agent runbook</a>
+    &nbsp;·&nbsp; Cirrius internal how-to &nbsp;·&nbsp; Questions? Ask Jon.
+  </div>
+</footer>
+
+</body>
+</html>
